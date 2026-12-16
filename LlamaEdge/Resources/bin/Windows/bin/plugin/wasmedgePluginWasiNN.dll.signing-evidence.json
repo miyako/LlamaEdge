@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "miyako/LlamaEdge",
+    "repository_id": "1114183102",
+    "owner_id": "1725068",
+    "workflow_ref": "miyako/LlamaEdge/.github/workflows/windows-signing.yml@refs/heads/main",
+    "service_workflow_ref": "miyako/4d-windows-signing/.github/workflows/sign-windows.yml@64b109de5473650452815bffe045dc2006abfaf4",
+    "ref": "refs/heads/main",
+    "event": "workflow_dispatch",
+    "commit": "ea712f8be2e3087f90992be6b1cbeba5a116c88b",
+    "run_id": "49751620828",
+    "run_attempt": "1",
+    "artifact_id": "16976612322",
+    "artifact_sha256": "29e3959129e91c4c25524969081d69b31131148ba9173b0d634dd8af4894aa89",
+    "policy_ref": "miyako/4d-windows-signing@refs/heads/main",
+    "policy_sha": "04844fd43bea94c68ab62630c9a97e854b140da2"
+  },
+  "files": [
+    {
+      "path": "wasmedgePluginWasiNN.dll",
+      "original_sha256": "9c774aac3edf1728e8ff7266af5470a0978d3e998207c216b52f5598709f4feb",
+      "signed_sha256": "966734fc8d321a2743f7321ec16b8fea178406e77d00ddedc3dd8d663edc9e8d",
+      "signature": {
+        "path": "wasmedgePluginWasiNN.dll",
+        "valid": true,
+        "subject": "CN=\u682a\u5f0f\u4f1a\u793e\u30d5\u30a9\u30fc\u30c7\u30a3\u30fc\u30fb\u30b8\u30e3\u30d1\u30f3, O=\u682a\u5f0f\u4f1a\u793e\u30d5\u30a9\u30fc\u30c7\u30a3\u30fc\u30fb\u30b8\u30e3\u30d1\u30f3, L=\u6e0b\u8c37\u533a, S=Tokyo-to, C=JP",
+        "profile_eku": "1.3.6.1.4.1.311.97.463203905.194164305.189419576.777365369",
+        "signer_thumbprint": "87A4468E9C564453AE0B2AC14E37C4844F54196E",
+        "signer_root_sha256": "5367f20c7ade0e2bca790915056d086b720c33c1fa2a2661acf787e3292e1270",
+        "timestamped": true,
+        "timestamp_subject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "timestamp_root_sha256": "5367f20c7ade0e2bca790915056d086b720c33c1fa2a2661acf787e3292e1270"
+      }
+    }
+  ]
+}
