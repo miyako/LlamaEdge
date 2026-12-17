@@ -76,6 +76,28 @@ jobs:
       - name: checkout 
         uses: actions/checkout@v4
 
+      - name: check version is unused
+        run: |
+          set -euo pipefail
+          current=$(jq -r '.version' package.json)
+          mode="${{ steps.configure.outputs.mode }}"
+          next=$(node -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number);
+            const mode = process.argv[2];
+            if (mode === "major") console.log(`${major + 1}.0.0`);
+            else if (mode === "minor") console.log(`${major}.${minor + 1}.0`);
+            else if (mode === "patch") console.log(`${major}.${minor}.${patch + 1}`);
+            else { console.error(`unsupported mode: ${mode}`); process.exit(1); }
+          ' "$current" "$mode")
+          if git ls-remote --exit-code --tags origin "refs/tags/${next}" >/dev/null 2>&1 ||
+             gh release view "${next}" >/dev/null 2>&1; then
+            echo "::error::version ${next} already exists; sync package.json past existing releases"
+            exit 1
+          fi
+          echo "next version: ${next}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: set version
         id: version
         uses: miyako/4D/.github/actions/package-set-version@v1
@@ -163,6 +185,28 @@ jobs:
 
       - name: checkout 
         uses: actions/checkout@v4
+
+      - name: check version is unused
+        run: |
+          set -euo pipefail
+          current=$(jq -r '.version' package.json)
+          mode="${{ steps.configure.outputs.mode }}"
+          next=$(node -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number);
+            const mode = process.argv[2];
+            if (mode === "major") console.log(`${major + 1}.0.0`);
+            else if (mode === "minor") console.log(`${major}.${minor + 1}.0`);
+            else if (mode === "patch") console.log(`${major}.${minor}.${patch + 1}`);
+            else { console.error(`unsupported mode: ${mode}`); process.exit(1); }
+          ' "$current" "$mode")
+          if git ls-remote --exit-code --tags origin "refs/tags/${next}" >/dev/null 2>&1 ||
+             gh release view "${next}" >/dev/null 2>&1; then
+            echo "::error::version ${next} already exists; sync package.json past existing releases"
+            exit 1
+          fi
+          echo "next version: ${next}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: set version
         id: version
